@@ -10,6 +10,7 @@ permissions:
 
 env:
   MINECRAFT_VERSION: '1.21.11'
+  JAR_BASENAME: 'taha003'
 
 jobs:
   build:
@@ -78,7 +79,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: tpa-escape-jar
+          name: ${{ env.JAR_BASENAME }}-jar
           path: build/libs/*.jar
           if-no-files-found: error
 
@@ -101,7 +102,7 @@ jobs:
             set -x
             set -euo pipefail
             mkdir -p dist .ci-logs
-            rm -f "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+            rm -f "dist/${JAR_BASENAME}-${MINECRAFT_VERSION}.jar"
             ls -l build/libs
             for f in build/libs/*.jar; do
               echo "---- $f"
@@ -124,10 +125,10 @@ jobs:
               echo "ERROR: no remapped jar found in build/libs"
               exit 1
             fi
-            cp "$remapped" "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+            cp "$remapped" "dist/${JAR_BASENAME}-${MINECRAFT_VERSION}.jar"
             ls -l dist
-            unzip -t "dist/tpa-escape-${MINECRAFT_VERSION}.jar" | tail -n 2
-            sha256sum "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+            unzip -t "dist/${JAR_BASENAME}-${MINECRAFT_VERSION}.jar" | tail -n 2
+            sha256sum "dist/${JAR_BASENAME}-${MINECRAFT_VERSION}.jar"
           } 2>&1 | tee .ci-logs/jar-info.txt
 
       - name: Persist wrapper, icon, jar and last build log
@@ -149,9 +150,8 @@ jobs:
           if [ -f .ci-logs/jar-info.txt ]; then
             git add -f .ci-logs/jar-info.txt
           fi
-          if [ -f "dist/tpa-escape-${MINECRAFT_VERSION}.jar" ]; then
-            git add -f "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
-          fi
+          # Stages the freshly published jar and drops the old tpa-escape-*.jar name.
+          git add -A dist
           if ! git diff --cached --quiet; then
             git commit -m "chore: ci snapshot (wrapper files, icon, dist jar, build log) [skip ci]"
             git push

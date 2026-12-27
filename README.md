@@ -1,14 +1,16 @@
-# TPA Escape — مود فرار خودکار برای Minecraft 1.21.11 (Fabric)
+# طاها003 (TPA Escape) — مود فرار خودکار برای Minecraft 1.21.11 (Fabric)
 
 مود **کلاینت‌ساید** و متن‌باز برای Minecraft Java **1.21.11** که وقتی درخواست TPA را قبول می‌کنید (یا وقتی بازیکن دیگری تا شعاع مشخصی نزدیک می‌شود) شما را به‌صورت خودکار در جهت انتخابی تا فاصله‌ای چندصد بلاکی جابه‌جا می‌کند. تنظیمات کامل داخل بازی با کلید **K** باز می‌شود و در `config/tpa-escape.json` ذخیره می‌شود.
+
+> نام نمایشی مود **طاها003** است (نسخه 1.1.0). شناسه داخلی (`tpaescape`)، مسیر کانفیگ و نام کلیدها عمداً تغییر نکرده‌اند تا تنظیمات قبلی از بین نرود.
 
 > ⚠️ **مهم — سرور مرجع است:** کلاینت به‌تنهایی نمی‌تواند جای سرور تصمیم بگیرد. روی سرورهای Paper/Spigot/Vanilla با اعتبارسنجی حرکت، پکت‌های جابه‌جایی بزرگ رد می‌شوند و بازیکن به جای قبلی برمی‌گردد (rubber-band). برای تضمین کار، از حالت `COMMAND_TP` با اکانت OP یا از پلاگین ضمیمه سروری (`server-addon/`) استفاده کنید.
 
 ## دریافت فایل ساخته‌شده (بدون نیاز به بیلد)
 
-- **jar آماده مود:** [`dist/tpa-escape-1.21.11.jar`](https://github.com/tahatalari-byte/tpa-escape/raw/main/dist/tpa-escape-1.21.11.jar) — همین یک فایل را در پوشه `mods` کلاینت بگذارید (Fabric API هم لازم است).
+- **jar آماده مود:** [`dist/taha003-1.21.11.jar`](https://github.com/tahatalari-byte/tpa-escape/raw/main/dist/taha003-1.21.11.jar) — همین یک فایل را در پوشه `mods` کلاینت بگذارید (Fabric API هم لازم است).
 - **سورس کامل:** دکمه `Code → Download ZIP` در همین مخزن یا `git clone https://github.com/tahatalari-byte/tpa-escape.git`.
-- **آخرین بیلد موفق:** تب Actions → workflow «Build» → بخش Artifacts → `tpa-escape-jar` (شامل خود jar و sources).
+- **آخرین بیلد موفق:** تب Actions → workflow «Build» → بخش Artifacts → `taha003-jar` (شامل خود jar و sources).
 
 ## نسخه‌ها (تأییدشده)
 
@@ -28,7 +30,7 @@
 - `ir.taha.tpaescape.TpaEscapeClient` — نقطه ورود کلاینت، ثبت کلیدها K (تنظیمات) و G (فرار فوری)، شنود پیام‌های چت/سیستم و دستورات ارسالی.
 - `ir.taha.tpaescape.EscapeManager` — ماشین حالت فرار: تشخیص قبول TPA، پذیرش خودکار درخواست، اسکن بازیکنان نزدیک، محاسبه مقصد، اجرای WARP / STEPPED / COMMAND_TP، مدیریت noclip و بررسی اینکه سرور حرکت را پذیرفته یا نه.
 - `ir.taha.tpaescape.config.EscapeConfig` — کانفیگ JSON شامل کلیدها، جهت‌ها، فاصله، الگوهای تشخیص TPA، دستور پذیرش و قالب دستور سرور.
-- `ir.taha.tpaescape.gui.EscapeSettingsScreen` — منوی تنظیمات درون‌بازی با دکمه‌های روشن/خاموش، جهت‌ها، اسلایدرها، انتخاب حالت و دکمه‌های Escape Now / Reset Defaults / Save & Close.
+- `ir.taha.tpaescape.gui.EscapeSettingsScreen` — منوی تنظیمات درون‌بازی (عنوان: «طاها003 - Settings») با دکمه‌های روشن/خاموش، جهت‌ها، اسلایدرها، انتخاب حالت و دکمه‌های Escape Now / Reset Defaults / Save & Close.
 - `server-addon/` — پلاگین اختیاری Paper/Spigot با دستور `/escapewarp <x> <y> <z>` (مجوز `tpaescape.escape`، پیش‌فرض OP).
 
 ## قابلیت‌ها و تنظیمات
@@ -37,7 +39,7 @@
 - **Auto-accept TPA**: با دیدن پیام درخواست TPA (انگلیسی/فارسی، قابل ویرایش در JSON) خودکار دستور پذیرش ارسال می‌شود. پیام‌های `/tpahere` که شما را به سمت طرف می‌برند عمداً نادیده گرفته می‌شوند.
 - **Nearby enemy escape**: هر ۱۰ تیک بازیکنان آنلاین بررسی می‌شوند؛ اگر کسی داخل شعاع (پیش‌فرض ۱۰۰ بلاک) باشد فرار آغاز می‌شود. (هر بازیکن دیگری به‌جز خودتان، از جمله هم‌تیمی‌ها، محرک است.)
 - **Noclip**: رد شدن از بلاک‌ها. در صورت خاموش بودن، مسیر تا اولین بلاک جامد بریده می‌شود.
-- **جهت‌ها** (نسبت به جهت نگاه شما): Forward، Backward، Left، Right، Up، Down — قابل ترکیب. حداقل یک جهت باید روشن بماند.
+- **جهت‌ها** (نسبت به جهت نگاه شما): Forward، Backward، Left، Right، Up، Down — شش جهت، قابل ترکیب. حداقل یک جهت باید روشن بماند.
 - **فاصله فرار**: ۱۰۰ تا 2000 بلاک (پیش‌فرض ۴۰۰).
 - **شعاع تشخیص**: ۱۰ تا ۲۵۰ بلاک (پیش‌فرض ۱۰۰).
 - **حالت‌ها**:
@@ -54,9 +56,9 @@
 ```bash
 # با JDK 25 به‌عنوان JVM گریدل
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
-# خروجی قابل نصب (remapشده و امضاشده با نسخه): build/libs/tpa-escape-1.21.11-1.0.0.jar
-# همان فایل در بیلد گیت‌هاب به dist/tpa-escape-1.21.11.jar کپی می‌شود
-# فایل build/libs/tpa-escape-1.21.11-1.0.0-sources.jar فقط سورس است و در mods گذاشته نمی‌شود
+# خروجی قابل نصب (remapped): build/libs/taha003-1.21.11-1.1.0.jar
+# همان فایل در بیلد گیت‌هاب به dist/taha003-1.21.11.jar کپی می‌شود
+# فایل *-sources.jar فقط سورس است و در mods گذاشته نمی‌شود
 # (خروجی dev برای اجرای محیط توسعه در build/devlibs/ ساخته می‌شود و برای بازی معمولی لازم نیست)
 ```
 
@@ -67,13 +69,13 @@ JAVA_HOME=/path/to/jdk-25 ./gradlew build
 # خروجی: server-addon/build/libs/tpa-escape-addon-1.0.0.jar  -> پوشه plugins سرور Paper
 ```
 
-بیلد خودکار روی GitHub Actions با فایل `.github/workflows/build.yml` (JDK 25 + Gradle wrapper) تنظیم شده است؛ خروجی jar در بخش Artifacts با نام `tpa-escape-jar` قرار می‌گیرد و نسخه remap‌شده‌ی قابل نصب به‌صورت خودکار در `dist/tpa-escape-1.21.11.jar` هم ذخیره می‌شود.
+بیلد خودکار روی GitHub Actions با فایل `.github/workflows/build.yml` (JDK 25 + Gradle wrapper) تنظیم شده است؛ خروجی jar در بخش Artifacts با نام `taha003-jar` قرار می‌گیرد و نسخه remap‌شده‌ی قابل نصب به‌صورت خودکار در `dist/taha003-1.21.11.jar` هم ذخیره می‌شود.
 
 ## نصب
 
 1. Fabric Loader نسخه ۰.۲۰.۱ و Java 21 را روی کلاینت نصب کنید.
-2. فایل `tpa-escape-1.21.11.jar` و `fabric-api-0.141.7+1.21.11.jar` را در پوشه `mods` کلاینت بگذارید.
-3. بازی را اجرا کنید؛ با کلید **K** تنظیمات را باز و با **G** فرار دستی را تست کنید.
+2. فایل `taha003-1.21.11.jar` و `fabric-api-0.141.7+1.21.11.jar` را در پوشه `mods` کلاینت بگذارید.
+3. بازی را اجرا کنید؛ در لیست مودها نام «طاها003» را می‌بینید. با کلید **K** تنظیمات را باز و با **G** فرار دستی را تست کنید.
 
 ## راه‌حل تضمینی سمت سرور
 

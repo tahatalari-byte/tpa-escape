@@ -51,23 +51,23 @@ java {
     withSourcesJar()
 }
 
-// Development (unremapped) jar: NOT for the mods folder.
+// Development (unmapped) jar: NOT for the mods folder.
 tasks.named('jar', Jar).configure {
-    archiveFileName = "tpa-escape-${project.minecraft_version}-dev.jar"
+    archiveFileName = "taha003-${project.minecraft_version}-dev.jar"
     manifest {
         attributes(
-            'Implementation-Title': 'TPA Escape',
+            'Implementation-Title': 'Taha003',
             'Implementation-Version': project.version
         )
     }
 }
 
 tasks.named('sourcesJar', Jar).configure {
-    archiveFileName = "tpa-escape-${project.minecraft_version}-sources.jar"
+    archiveFileName = "taha003-${project.minecraft_version}-sources.jar"
 }
 
 // Note: Loom's remapJar task (Loom 1.20) is a net.fabricmc.loom.task.RemapJarTask and is
-// NOT a Gradle Jar task, so its archive name is left at the Loom default. The remapped,
-// playable jar is picked out of build/libs by the CI workflow (it is the jar whose classes
-// reference intermediary names such as net/minecraft/class_*) and published to
-// dist/tpa-escape-${minecraft_version}.jar.
+// NOT a Gradle Jar task, so its archive name stays at the Loom default
+// (build/libs/taha003-1.21.11-<version>.jar). The CI workflow picks the remapped, playable
+// jar out of build/libs by checking for intermediary class references (net/minecraft/class_*)
+// and publishes it as dist/taha003-1.21.11.jar.

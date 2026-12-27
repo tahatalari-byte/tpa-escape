@@ -40,7 +40,9 @@ public final class EscapeSettingsScreen extends Screen {
     private Button modeButton;
 
     public EscapeSettingsScreen(Screen parent) {
-        super(Component.literal("TPA Escape - Settings"));
+        // Display name: \u0637\u0627\u0647\u0627 + 003 ("\u0637\u0627\u0647\u0627003"); written with
+        // unicode escapes so the source file stays plain ASCII.
+        super(Component.literal("\u0637\u0627\u0647\u0627" + "003 - Settings"));
         this.parent = parent;
     }
 
