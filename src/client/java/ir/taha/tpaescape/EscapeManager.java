@@ -516,7 +516,7 @@ public final class EscapeManager {
             return;
         }
         if (EscapeConfig.get().notifyInChat) {
-            client.player.displayClientMessage(Component.literal("[TPA Escape] " + message), false);
+            client.player.displayClientMessage(Component.literal("[003tAhA003] " + message), false);
         }
     }
 

@@ -40,9 +40,8 @@ public final class EscapeSettingsScreen extends Screen {
     private Button modeButton;
 
     public EscapeSettingsScreen(Screen parent) {
-        // Display name: \u0637\u0627\u0647\u0627 + 003 ("\u0637\u0627\u0647\u0627003"); written with
-        // unicode escapes so the source file stays plain ASCII.
-        super(Component.literal("\u0637\u0627\u0647\u0627" + "003 - Settings"));
+        // Display name of the mod: 003tAhA003
+        super(Component.literal("003tAhA003 - Settings"));
         this.parent = parent;
     }
 

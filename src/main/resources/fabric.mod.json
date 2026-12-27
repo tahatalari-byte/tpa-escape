@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "tpaescape",
   "version": "${version}",
-  "name": "طاها003",
-  "description": "طاها003 — client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
+  "name": "003tAhA003",
+  "description": "003tAhA003 — client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
   "authors": [
     "Taha Talari"
   ],

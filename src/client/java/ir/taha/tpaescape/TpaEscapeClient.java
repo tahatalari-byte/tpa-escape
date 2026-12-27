@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 
 public final class TpaEscapeClient implements ClientModInitializer {
     public static final String MOD_ID = "tpaescape";
+    public static final String DISPLAY_NAME = "003tAhA003";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public static final KeyMapping.Category CATEGORY =
@@ -66,6 +67,6 @@ public final class TpaEscapeClient implements ClientModInitializer {
         ClientReceiveMessageEvents.CHAT.register((message, signedMessage, sender, params, receptionTimestamp) ->
                 EscapeManager.get().onIncomingMessage(message.getString()));
 
-        LOGGER.info("TPA Escape {} loaded. Config: {}", MOD_ID, EscapeConfig.file());
+        LOGGER.info("{} (mod id {}) loaded. Config: {}", DISPLAY_NAME, MOD_ID, EscapeConfig.file());
     }
 }
