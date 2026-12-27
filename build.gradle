@@ -62,11 +62,12 @@ tasks.named('jar', Jar).configure {
     }
 }
 
-// The playable, remapped jar that goes into the mods folder and into dist/.
-tasks.named('remapJar', Jar).configure {
-    archiveFileName = "tpa-escape-${project.minecraft_version}.jar"
-}
-
 tasks.named('sourcesJar', Jar).configure {
     archiveFileName = "tpa-escape-${project.minecraft_version}-sources.jar"
 }
+
+// Note: Loom's remapJar task (Loom 1.20) is a net.fabricmc.loom.task.RemapJarTask and is
+// NOT a Gradle Jar task, so its archive name is left at the Loom default. The remapped,
+// playable jar is picked out of build/libs by the CI workflow (it is the jar whose classes
+// reference intermediary names such as net/minecraft/class_*) and published to
+// dist/tpa-escape-${minecraft_version}.jar.

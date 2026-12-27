@@ -90,26 +90,45 @@ jobs:
           path: build-log.txt
           if-no-files-found: ignore
 
-      # Keep the freshly built, remapped jar inside the repository so it can be
-      # downloaded directly (raw.githubusercontent.com) without signing in.
+      # Keep the freshly built, remapped (playable) jar inside the repository so it
+      # can be downloaded directly (raw.githubusercontent.com) without signing in.
+      # Every command's output is captured in .ci-logs/jar-info.txt for diagnostics.
       - name: Stage built jar in dist/
         if: success()
         run: |
-          mkdir -p dist .ci-logs
+          set -o pipefail
           {
-            echo "== build/libs =="
-            ls -l build/libs || true
-            echo "== fabric.mod.json inside tpa-escape-${MINECRAFT_VERSION}.jar =="
-            unzip -p "build/libs/tpa-escape-${MINECRAFT_VERSION}.jar" fabric.mod.json || true
-            echo
-            echo "== remap check (expect class_ names, not net/minecraft/client/Minecraft.class) =="
-            unzip -l "build/libs/tpa-escape-${MINECRAFT_VERSION}.jar" | grep -E "class_|Minecraft.class|fabric.mod.json" | head -n 25 || true
-          } > .ci-logs/jar-info.txt 2>&1 || true
-          set -euo pipefail
-          cp "build/libs/tpa-escape-${MINECRAFT_VERSION}.jar" "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
-          ls -l dist
-          unzip -t "dist/tpa-escape-${MINECRAFT_VERSION}.jar" | tail -n 2
-          sha256sum "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+            set -x
+            set -euo pipefail
+            mkdir -p dist .ci-logs
+            rm -f "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+            ls -l build/libs
+            for f in build/libs/*.jar; do
+              echo "---- $f"
+              unzip -l "$f" | head -n 30 || true
+              echo "---- fabric.mod.json in $f"
+              unzip -p "$f" fabric.mod.json || true
+              echo
+            done
+            remapped=""
+            for f in build/libs/*.jar; do
+              case "$(basename "$f")" in
+                *-sources.jar|*-dev.jar) continue ;;
+              esac
+              if unzip -p "$f" '*.class' 2>/dev/null | grep -aq 'net/minecraft/class_'; then
+                echo "REMAPPED CANDIDATE: $f"
+                if [ -z "$remapped" ]; then remapped="$f"; fi
+              fi
+            done
+            if [ -z "$remapped" ]; then
+              echo "ERROR: no remapped jar found in build/libs"
+              exit 1
+            fi
+            cp "$remapped" "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+            ls -l dist
+            unzip -t "dist/tpa-escape-${MINECRAFT_VERSION}.jar" | tail -n 2
+            sha256sum "dist/tpa-escape-${MINECRAFT_VERSION}.jar"
+          } 2>&1 | tee .ci-logs/jar-info.txt
 
       - name: Persist wrapper, icon, jar and last build log
         if: always()
