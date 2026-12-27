@@ -1,0 +1,56 @@
+---- reference jar: meteor-ref/official.jar
+---- Meteor classes referenced by addon bytecode
+meteordevelopment/meteorclient/addons/AddonManager
+meteordevelopment/meteorclient/addons/MeteorAddon
+meteordevelopment/meteorclient/events/game/ReceiveMessageEvent
+meteordevelopment/meteorclient/events/world/TickEvent
+meteordevelopment/meteorclient/events/world/TickEvent$Post
+meteordevelopment/meteorclient/settings/BoolSetting
+meteordevelopment/meteorclient/settings/BoolSetting$Builder
+meteordevelopment/meteorclient/settings/DoubleSetting
+meteordevelopment/meteorclient/settings/DoubleSetting$Builder
+meteordevelopment/meteorclient/settings/EnumSetting
+meteordevelopment/meteorclient/settings/EnumSetting$Builder
+meteordevelopment/meteorclient/settings/IntSetting
+meteordevelopment/meteorclient/settings/IntSetting$Builder
+meteordevelopment/meteorclient/settings/KeybindSetting
+meteordevelopment/meteorclient/settings/KeybindSetting$Builder
+meteordevelopment/meteorclient/settings/Setting
+meteordevelopment/meteorclient/settings/SettingGroup
+meteordevelopment/meteorclient/settings/Settings
+meteordevelopment/meteorclient/settings/StringListSetting
+meteordevelopment/meteorclient/settings/StringListSetting$Builder
+meteordevelopment/meteorclient/settings/StringSetting
+meteordevelopment/meteorclient/settings/StringSetting$Builder
+meteordevelopment/meteorclient/systems/modules/Category
+meteordevelopment/meteorclient/systems/modules/Module
+meteordevelopment/meteorclient/systems/modules/Modules
+meteordevelopment/meteorclient/utils/misc/Keybind
+---- existence check inside reference jar
+OK   meteordevelopment/meteorclient/addons/AddonManager
+OK   meteordevelopment/meteorclient/addons/MeteorAddon
+OK   meteordevelopment/meteorclient/events/game/ReceiveMessageEvent
+OK   meteordevelopment/meteorclient/events/world/TickEvent
+OK   meteordevelopment/meteorclient/events/world/TickEvent$Post
+OK   meteordevelopment/meteorclient/settings/BoolSetting
+OK   meteordevelopment/meteorclient/settings/BoolSetting$Builder
+OK   meteordevelopment/meteorclient/settings/DoubleSetting
+OK   meteordevelopment/meteorclient/settings/DoubleSetting$Builder
+OK   meteordevelopment/meteorclient/settings/EnumSetting
+OK   meteordevelopment/meteorclient/settings/EnumSetting$Builder
+OK   meteordevelopment/meteorclient/settings/IntSetting
+OK   meteordevelopment/meteorclient/settings/IntSetting$Builder
+OK   meteordevelopment/meteorclient/settings/KeybindSetting
+OK   meteordevelopment/meteorclient/settings/KeybindSetting$Builder
+OK   meteordevelopment/meteorclient/settings/Setting
+OK   meteordevelopment/meteorclient/settings/SettingGroup
+OK   meteordevelopment/meteorclient/settings/Settings
+OK   meteordevelopment/meteorclient/settings/StringListSetting
+OK   meteordevelopment/meteorclient/settings/StringListSetting$Builder
+OK   meteordevelopment/meteorclient/settings/StringSetting
+OK   meteordevelopment/meteorclient/settings/StringSetting$Builder
+OK   meteordevelopment/meteorclient/systems/modules/Category
+OK   meteordevelopment/meteorclient/systems/modules/Module
+OK   meteordevelopment/meteorclient/systems/modules/Modules
+OK   meteordevelopment/meteorclient/utils/misc/Keybind
+MISSING_METEOR_REFS=0

@@ -1,0 +1,141 @@
+---- official Metoer download: https://meteorclient.com/api/download?version=1.21.11
+---- (same file name as the user's jar: meteor-client-1.21.11-86.jar)
+DOWNLOAD=OK
+-rw-r--r-- 1 runner runner 5342786 Dec 27 14:26 meteor-ref/official.jar
+93390cfdb1030e47f116357ba421c90a9b1ca4832b6551c2dec1ade5eeb42e71  meteor-ref/official.jar
+---- official jar: fabric.mod.json
+{
+  "schemaVersion": 1,
+  "name": "Meteor Client",
+  "id": "meteor-client",
+  "version": "1.21.11-86",
+  "description": "Based utility mod.",
+  "authors": [
+    "MineGame159",
+    "squidoodly",
+    "seasnail"
+  ],
+  "contact": {
+    "homepage": "https://meteorclient.com",
+    "issues": "https://github.com/MeteorDevelopment/meteor-client/issues",
+    "sources": "https://github.com/MeteorDevelopment/meteor-client",
+    "discord": "https://meteorclient.com/discord"
+  },
+  "license": "GPL-3.0",
+  "icon": "assets/meteor-client/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "meteordevelopment.meteorclient.MeteorClient"
+    ],
+    "modmenu": [
+      "meteordevelopment.meteorclient.modintegration.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "meteor-client.mixins.json",
+    "meteor-client-baritone.mixins.json",
+    "meteor-client-indigo.mixins.json",
+    "meteor-client-sodium.mixins.json",
+    "meteor-client-lithium.mixins.json",
+    "meteor-client-viafabricplus.mixins.json"
+  ],
+  "accessWidener": "meteor-client.accesswidener",
+  "custom": {
+    "meteor-client:build_number": "86",
+    "meteor-client:color": "145,61,226",
+    "meteor-client:commit": "48030717dc0d4898a195a713fb048bf597fc5b54",
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://meteorclient.com/discord"
+      }
+    },
+    "badoptimizations:cache_hooks": {
+      "lightmap": "meteordevelopment.meteorclient.modintegration.BadOptimizationsHook"
+    }
+  },
+  "depends": {
+    "java": "\u003e\u003d21",
+    "minecraft": [
+      "1.21.11"
+    ],
+    "fabricloader": "\u003e\u003d0.18.2"
+  },
+  "breaks": {
+    "optifabric": "*",
+    "feather": "*",
+    "origins": "*",
+    "sodium": "\u003c0.8.7",
+    "morechathistory": "*",
+    "lithium": "\u003c0.21.3"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/MinecraftAuth-5.0.2.jar"
+    },
+    {
+      "file": "META-INF/jars/WaybackAuthLib-1.0.1.jar"
+    },
+    {
+      "file": "META-INF/jars/discord-ipc-1.1.jar"
+    },
+    {
+      "file": "META-INF/jars/error_prone_annotations-2.48.0.jar"
+    },
+    {
+      "file": "META-INF/jars/fabric-api-base-1.0.5+4ebb5c083e.jar"
+    },
+    {
+      "file": "META-INF/jars/fabric-resource-loader-v1-1.0.10+78c8b4663e.jar"
+    },
+    {
+      "file": "META-INF/jars/gson-1.9.2.jar"
+    },
+    {
+      "file": "META-INF/jars/gson-2.14.0.jar"
+    },
+    {
+      "file": "META-INF/jars/httpclient-1.9.2.jar"
+    },
+    {
+      "file": "META-INF/jars/javassist-3.28.0-GA.jar"
+    },
+    {
+      "file": "META-INF/jars/netty-codec-socks-4.2.7.Final.jar"
+    },
+    {
+      "file": "META-INF/jars/netty-handler-proxy-4.2.7.Final.jar"
+    },
+    {
+      "file": "META-INF/jars/orbit-0.2.4.jar"
+    },
+    {
+      "file": "META-INF/jars/reflections-0.10.2.jar"
+    },
+    {
+      "file": "META-INF/jars/starscript-0.2.5.jar"
+    }
+  ]
+}
+---- official jar: build identity lines
+  "version": "1.21.11-86",
+    "meteor-client:build_number": "86",
+---- official jar: key Meteor class entries
+     4025  1980-01-01 00:00   meteordevelopment/meteorclient/addons/AddonManager.class
+     1011  1980-01-01 00:00   meteordevelopment/meteorclient/addons/MeteorAddon.class
+     1492  1980-01-01 00:00   meteordevelopment/meteorclient/systems/modules/Category.class
+     9984  1980-01-01 00:00   meteordevelopment/meteorclient/systems/modules/Module.class
+    35056  1980-01-01 00:00   meteordevelopment/meteorclient/systems/modules/Modules.class
+---- gradle-resolved meteor jar: /home/runner/.gradle/caches/modules-2/files-2.1/meteordevelopment/meteor-client/1.21.11-SNAPSHOT/4a0b046c1f2095c9c422cb2fae4118bfe49f96b8/meteor-client-1.21.11-SNAPSHOT.jar
+93390cfdb1030e47f116357ba421c90a9b1ca4832b6551c2dec1ade5eeb42e71  /home/runner/.gradle/caches/modules-2/files-2.1/meteordevelopment/meteor-client/1.21.11-SNAPSHOT/4a0b046c1f2095c9c422cb2fae4118bfe49f96b8/meteor-client-1.21.11-SNAPSHOT.jar
+---- entry names: official vs gradle-resolved
+ENTRY_NAMES_IDENTICAL
+---- per-entry size + CRC32: official vs gradle-resolved
+ENTRY_CRCS_IDENTICAL
+---- sha256 of key files inside both jars
+SAME fabric.mod.json official=6778b29dd86c75284453255ddb35d147e3be7dfd506e88e38a5155d393157038 gradle=6778b29dd86c75284453255ddb35d147e3be7dfd506e88e38a5155d393157038
+SAME meteordevelopment/meteorclient/addons/MeteorAddon.class official=13fa289e34d0cc9b79fc7755ed49f6ecbe33f0239b11ac2fc85e1ff71b11c82c gradle=13fa289e34d0cc9b79fc7755ed49f6ecbe33f0239b11ac2fc85e1ff71b11c82c
+SAME meteordevelopment/meteorclient/addons/AddonManager.class official=675fda29d00e52e2657afdf02e0159a1db4b7e68662aefc16eb7739c9b4abdae gradle=675fda29d00e52e2657afdf02e0159a1db4b7e68662aefc16eb7739c9b4abdae
+SAME meteordevelopment/meteorclient/systems/modules/Modules.class official=6f285a99daa4734d2dd1286ae935bd76c5e56a1c495de423a1bb9e751b360177 gradle=6f285a99daa4734d2dd1286ae935bd76c5e56a1c495de423a1bb9e751b360177
+SAME meteordevelopment/meteorclient/systems/modules/Category.class official=1a9a03ba10cd8e46cc9a282f6bd63b02aa78c9e64821a55686f0388ac49f4849 gradle=1a9a03ba10cd8e46cc9a282f6bd63b02aa78c9e64821a55686f0388ac49f4849
+SAME meteordevelopment/meteorclient/systems/modules/Module.class official=58f8a65f75886076a34b2180badcc7412a92cda18858b3f1024d15561bea2160 gradle=58f8a65f75886076a34b2180badcc7412a92cda18858b3f1024d15561bea2160

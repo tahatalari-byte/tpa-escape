@@ -1,7 +1,6 @@
 ---- meteor-client jars in Gradle cache
 /home/runner/.gradle/caches/modules-2/files-2.1/meteordevelopment/meteor-client/1.21.11-SNAPSHOT/4a0b046c1f2095c9c422cb2fae4118bfe49f96b8/meteor-client-1.21.11-SNAPSHOT.jar
 RESOLVED_METEOR_JAR=/home/runner/.gradle/caches/modules-2/files-2.1/meteordevelopment/meteor-client/1.21.11-SNAPSHOT/4a0b046c1f2095c9c422cb2fae4118bfe49f96b8/meteor-client-1.21.11-SNAPSHOT.jar
-METEOR_BUILD_CHECK=WARN (expected a *-86.jar)
 ---- fabric.mod.json of resolved meteor-client
 {
   "schemaVersion": 1,

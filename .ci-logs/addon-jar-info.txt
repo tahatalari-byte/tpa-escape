@@ -1,13 +1,13 @@
 + mkdir -p dist .ci-logs
 + ls -l meteor-addon/build/libs
-total 20
--rw-r--r-- 1 runner runner 20279 Dec 27 14:21 tpa-escape-addon-1.3.0.jar
+total 24
+-rw-r--r-- 1 runner runner 23443 Dec 27 14:26 tpa-escape-addon-1.4.0.jar
 + for f in meteor-addon/build/libs/*.jar
-+ echo '---- meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar'
----- meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
-+ unzip -l meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
++ echo '---- meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar'
+---- meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar
++ unzip -l meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar
 + head -n 40
-Archive:  meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
+Archive:  meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar
   Length      Date    Time    Name
 ---------  ---------- -----   ----
       417  1980-01-01 00:00   META-INF/MANIFEST.MF
@@ -17,32 +17,33 @@ Archive:  meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
         0  1980-01-01 00:00   ir/taha/
         0  1980-01-01 00:00   ir/taha/tpaescape/
         0  1980-01-01 00:00   ir/taha/tpaescape/addon/
-     3827  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeAddon.class
-     2766  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeDiagnostics.class
+     4041  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeAddon.class
+     5209  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeDiagnostics.class
+     3685  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeFallback.class
      1691  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeModule$EscapeMode.class
      1357  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeModule$State.class
     28551  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeModule.class
 ---------                     -------
-    39425                     12 files
+    45767                     13 files
 + jar=
 + for f in meteor-addon/build/libs/*.jar
 + case "$(basename "$f")" in
-++ basename meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
-+ unzip -p meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar '*.class'
+++ basename meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar
++ unzip -p meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar '*.class'
 + grep -aq net/minecraft/class_
-+ echo 'REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar'
-REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
++ echo 'REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar'
+REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar
 + '[' -z '' ']'
-+ jar=meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
-+ '[' -z meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar ']'
-+ cp meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar dist/tpa-escape-addon-1.3.0-1.21.11.jar
++ jar=meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar
++ '[' -z meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar ']'
++ cp meteor-addon/build/libs/tpa-escape-addon-1.4.0.jar dist/tpa-escape-addon-1.4.0-1.21.11.jar
 + echo '---- fabric.mod.json in dist jar'
 ---- fabric.mod.json in dist jar
-+ unzip -p dist/tpa-escape-addon-1.3.0-1.21.11.jar fabric.mod.json
++ unzip -p dist/tpa-escape-addon-1.4.0-1.21.11.jar fabric.mod.json
 {
   "schemaVersion": 1,
   "id": "tpaescape-addon",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "003tAhA003",
   "description": "Meteor Client addon: auto-escapes when a TPA is accepted or another player comes within range.",
   "authors": [
@@ -80,21 +81,33 @@ REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.3.0.jar
 
 + echo '---- sanity checks on staged jar'
 ---- sanity checks on staged jar
++ unzip -l dist/tpa-escape-addon-1.4.0-1.21.11.jar
 + grep -q TpaEscapeAddon.class
-+ unzip -l dist/tpa-escape-addon-1.3.0-1.21.11.jar
 + echo 'OK: TpaEscapeAddon.class present'
 OK: TpaEscapeAddon.class present
-+ unzip -l dist/tpa-escape-addon-1.3.0-1.21.11.jar
++ unzip -l dist/tpa-escape-addon-1.4.0-1.21.11.jar
 + grep -q TpaEscapeDiagnostics.class
 + echo 'OK: TpaEscapeDiagnostics.class present'
 OK: TpaEscapeDiagnostics.class present
-+ unzip -p dist/tpa-escape-addon-1.3.0-1.21.11.jar fabric.mod.json
++ unzip -l dist/tpa-escape-addon-1.4.0-1.21.11.jar
++ grep -q TpaEscapeFallback.class
++ echo 'OK: TpaEscapeFallback.class present'
+OK: TpaEscapeFallback.class present
++ unzip -l dist/tpa-escape-addon-1.4.0-1.21.11.jar
++ grep -q TpaEscapeModule.class
++ echo 'OK: TpaEscapeModule.class present'
+OK: TpaEscapeModule.class present
++ unzip -p dist/tpa-escape-addon-1.4.0-1.21.11.jar fabric.mod.json
 + grep -q '"meteor"'
 + echo 'OK: meteor entrypoint declared'
 OK: meteor entrypoint declared
-+ unzip -t dist/tpa-escape-addon-1.3.0-1.21.11.jar
++ unzip -p dist/tpa-escape-addon-1.4.0-1.21.11.jar fabric.mod.json
++ grep -q TpaEscapeAddon
++ echo 'OK: entrypoint class name present'
+OK: entrypoint class name present
++ unzip -t dist/tpa-escape-addon-1.4.0-1.21.11.jar
 + tail -n 2
     testing: ir/taha/tpaescape/addon/TpaEscapeModule.class   OK
-No errors detected in compressed data of dist/tpa-escape-addon-1.3.0-1.21.11.jar.
-+ sha256sum dist/tpa-escape-addon-1.3.0-1.21.11.jar
-9f82e6e07ea882c5ef8d9731bca9c6b91c52a2837eb7c017ab768f60b0bf1860  dist/tpa-escape-addon-1.3.0-1.21.11.jar
+No errors detected in compressed data of dist/tpa-escape-addon-1.4.0-1.21.11.jar.
++ sha256sum dist/tpa-escape-addon-1.4.0-1.21.11.jar
+0fe9a2d07fece2c4b580b7b25e06fcade5079754cdcc5fe6595025825e5e6c83  dist/tpa-escape-addon-1.4.0-1.21.11.jar
