@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "tpaescape-addon",
+  "version": "${version}",
+  "name": "003tAhA003",
+  "description": "Meteor Client addon: auto-escapes when a TPA is accepted or another player comes within range.",
+  "authors": [
+    "Taha Talari"
+  ],
+  "contact": {
+    "sources": "https://github.com/tahatalari-byte/tpa-escape"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "ir.taha.tpaescape.addon.TpaEscapeAddon"
+    ]
+  },
+  "custom": {
+    "meteor-client:color": "0,200,255",
+    "modmenu": {
+      "parent": {
+        "id": "meteor-client"
+      }
+    }
+  },
+  "depends": {
+    "java": ">=21",
+    "minecraft": "${mc_version}",
+    "fabricloader": ">=0.18.2",
+    "fabric-api": "*",
+    "meteor-client": "*"
+  }
+}

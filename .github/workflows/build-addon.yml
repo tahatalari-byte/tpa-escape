@@ -1,0 +1,123 @@
+name: Build Meteor Addon
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'meteor-addon/**'
+      - '.github/workflows/build-addon.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ADDON_JAR_NAME: 'tpa-escape-addon-1.21.11.jar'
+
+jobs:
+  build-addon:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 25 (Gradle runtime)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Restore Gradle wrapper files if missing
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/gradle/gradle/v9.9.4"
+          for f in gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar; do
+            if [ ! -s "$f" ]; then
+              mkdir -p "$(dirname "$f")"
+              curl -fsSL -o "$f" "$BASE/$f"
+            fi
+          done
+          chmod +x gradlew
+
+      - name: Build Meteor addon with Gradle
+        run: |
+          set -o pipefail
+          ./gradlew -p meteor-addon build --no-daemon --stacktrace --console=plain 2>&1 | tee addon-build-log.txt
+
+      - name: Upload addon jar artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tpa-escape-addon-jar
+          path: meteor-addon/build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Upload addon build log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: addon-build-log
+          path: addon-build-log.txt
+          if-no-files-found: ignore
+
+      - name: Stage addon jar in dist/
+        if: success()
+        run: |
+          set -o pipefail
+          {
+            set -euxo pipefail
+            mkdir -p dist .ci-logs
+            ls -l meteor-addon/build/libs
+            for f in meteor-addon/build/libs/*.jar; do
+              echo "---- $f"
+              unzip -l "$f" | head -n 40 || true
+            done
+            jar=""
+            for f in meteor-addon/build/libs/*.jar; do
+              case "$(basename "$f")" in
+                *-sources.jar|*-dev.jar) continue ;;
+              esac
+              if unzip -p "$f" '*.class' 2>/dev/null | grep -aq 'net/minecraft/class_'; then
+                echo "REMAPPED CANDIDATE: $f"
+                if [ -z "$jar" ]; then jar="$f"; fi
+              fi
+            done
+            if [ -z "$jar" ]; then
+              echo "ERROR: no remapped addon jar found in meteor-addon/build/libs"
+              exit 1
+            fi
+            cp "$jar" "dist/${ADDON_JAR_NAME}"
+            echo "---- fabric.mod.json in dist jar"
+            unzip -p "dist/${ADDON_JAR_NAME}" fabric.mod.json
+            echo
+            unzip -t "dist/${ADDON_JAR_NAME}" | tail -n 2
+            sha256sum "dist/${ADDON_JAR_NAME}"
+          } 2>&1 | tee .ci-logs/addon-jar-info.txt
+
+      - name: Persist wrapper, addon jar and logs
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-logs
+          if [ -s addon-build-log.txt ]; then
+            head -n 160 addon-build-log.txt > .ci-logs/last-addon-build.log || true
+            echo "" >> .ci-logs/last-addon-build.log
+            echo "... (truncated) ..." >> .ci-logs/last-addon-build.log
+            tail -n 160 addon-build-log.txt >> .ci-logs/last-addon-build.log || true
+          else
+            echo "no addon build log produced" > .ci-logs/last-addon-build.log
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar .ci-logs/last-addon-build.log
+          if [ -f .ci-logs/addon-jar-info.txt ]; then
+            git add -f .ci-logs/addon-jar-info.txt
+          fi
+          if [ -f "dist/${ADDON_JAR_NAME}" ]; then
+            git add -f "dist/${ADDON_JAR_NAME}"
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: addon ci snapshot (jar, build log) [skip ci]"
+            git push
+          fi
