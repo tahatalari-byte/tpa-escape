@@ -16,11 +16,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      # Fabric Loom 1.20 requires the Gradle JVM to be Java 25+ (error:
+      # "Dependency requires at least JVM runtime version 25").
+      # The mod itself is still compiled with --release 21, so the jar runs on Java 21.
+      - name: Set up JDK 25 (Gradle runtime)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Restore Gradle wrapper files if missing
         run: |
@@ -60,13 +63,16 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Show Java version
+        run: java -version
+
       - name: Build with Gradle
         run: ./gradlew build --no-daemon --stacktrace
 
       - name: Upload built jars
         uses: actions/upload-artifact@v4
         with:
-          name: tpa-escape-jars
+          name: tpa-escape-jar
           path: build/libs/*.jar
           if-no-files-found: error
 

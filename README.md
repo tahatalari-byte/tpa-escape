@@ -13,14 +13,15 @@
 | Fabric API | 0.141.7+1.21.11 |
 | Fabric Loom | 1.20.2 |
 | Gradle | 9.9.4 (از طریق wrapper) |
-| Java | 21 |
+| Java برای اجرای Gradle | 25 (الزام Loom 1.20؛ در بیلد گیت‌هاب JDK 25 تنظیم شده) |
+| Java هدف کامپایل | 21 (`--release 21`) |
 | Mapping | Official Mojang Mappings |
 
 ## ماژول‌ها و فایل‌ها
 
 - `ir.taha.tpaescape.TpaEscapeClient` — نقطه ورود کلاینت، ثبت کلیدها K (تنظیمات) و G (فرار فوری)، شنود پیام‌های چت/سیستم و دستورات ارسالی.
 - `ir.taha.tpaescape.EscapeManager` — ماشین حالت فرار: تشخیص قبول TPA، پذیرش خودکار درخواست، اسکن بازیکنان نزدیک، محاسبه مقصد، اجرای WARP / STEPPED / COMMAND_TP، مدیریت noclip و بررسی اینکه سرور حرکت را پذیرفته یا نه.
-- `ir.taha.tpaescape.config.EscapeConfig` — کانفیگ JSON شامل تمام کلیدها، جهت‌ها، فاصله، الگوهای تشخیص TPA، دستور پذیرش و قالب دستور سرور.
+- `ir.taha.tpaescape.config.EscapeConfig` — کانفیگ JSON شامل کلیدها، جهت‌ها، فاصله، الگوهای تشخیص TPA، دستور پذیرش و قالب دستور سرور.
 - `ir.taha.tpaescape.gui.EscapeSettingsScreen` — منوی تنظیمات درون‌بازی با دکمه‌های روشن/خاموش، جهت‌ها، اسلایدرها، انتخاب حالت و دکمه‌های Escape Now / Reset Defaults / Save & Close.
 - `server-addon/` — پلاگین اختیاری Paper/Spigot با دستور `/escapewarp <x> <y> <z>` (مجوز `tpaescape.escape`، پیش‌فرض OP).
 
@@ -42,19 +43,22 @@
 
 ## ساخت (Build)
 
+> **نکته مهم:** Loom نسخه 1.20 برای اجرا شدن به **JDK 25** نیاز دارد (خطای `Dependency requires at least JVM runtime version 25`). خود مود همچنان با `--release 21` کامپایل می‌شود و روی Java 21 اجرا می‌شود.
+
 ```bash
-./gradlew build
+# با JDK 25 به‌عنوان JVM گریدل
+JAVA_HOME=/path/to/jdk-25 ./gradlew build
 # خروجی: build/libs/tpa-escape-1.21.11.jar
 ```
 
-پلاگین ضمیمه سرور (اختیاری):
+پلاگین ضمیمه سرور (اختیاری، با JDK 21 کافی است):
 
 ```bash
 ./gradlew -p server-addon build
 # خروجی: server-addon/build/libs/tpa-escape-addon-1.0.0.jar  -> پوشه plugins سرور Paper
 ```
 
-بیلد خودکار روی GitHub Actions هم با فایل `.github/workflows/build.yml` تنظیم شده است.
+بیلد خودکار روی GitHub Actions با فایل `.github/workflows/build.yml` (JDK 25 + Gradle wrapper) تنظیم شده است و خروجی jar در بخش Artifacts با نام `tpa-escape-jar` قرار می‌گیرد.
 
 ## نصب
 
