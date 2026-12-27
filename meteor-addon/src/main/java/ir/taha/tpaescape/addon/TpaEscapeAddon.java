@@ -22,6 +22,8 @@ public class TpaEscapeAddon extends MeteorAddon {
 
     public static TpaEscapeModule module;
 
+    private static boolean commandListenerRegistered = false;
+
     @Override
     public void onInitialize() {
         LOG.info("[003tAhA003] Meteor addon entrypoint reached (TpaEscapeAddon.onInitialize)");
@@ -30,19 +32,28 @@ public class TpaEscapeAddon extends MeteorAddon {
             module = new TpaEscapeModule();
             Modules.get().add(module);
             LOG.info("[003tAhA003] Tpa Escape module registered in category {}", DISPLAY_NAME);
-        } catch (RuntimeException | Error e) {
-            LOG.error("[003tAhA003] Failed to register the Tpa Escape module", e);
-            throw e;
+        } catch (Throwable t) {
+            // Never crash Meteor's init: the CLIENT_STARTED fallback (TpaEscapeFallback) retries registration.
+            LOG.error("[003tAhA003] Failed to register the Tpa Escape module in onInitialize; fallback will retry", t);
         }
 
-        // Fires for commands the client sends (including sendChatCommand from auto-accept).
+        ensureCommandListener();
+    }
+
+    /** Registers the outgoing-command listener exactly once. Also called by the fallback registrar. */
+    public static synchronized void ensureCommandListener() {
+        if (commandListenerRegistered) return;
+
         try {
+            // Fires for commands the client sends (including sendChatCommand from auto-accept).
             ClientSendMessageEvents.COMMAND.register(command -> {
                 TpaEscapeModule m = module;
                 if (m != null && m.isActive()) m.onCommandSent(command);
             });
-        } catch (RuntimeException | Error e) {
-            LOG.error("[003tAhA003] Command listener registration failed", e);
+            commandListenerRegistered = true;
+            LOG.info("[003tAhA003] Outgoing command listener registered");
+        } catch (Throwable t) {
+            LOG.error("[003tAhA003] Command listener registration failed", t);
         }
     }
 

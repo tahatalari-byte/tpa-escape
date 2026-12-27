@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  ADDON_JAR_NAME: 'tpa-escape-addon-1.3.0-1.21.11.jar'
+  ADDON_JAR_NAME: 'tpa-escape-addon-1.4.0-1.21.11.jar'
 
 jobs:
   build-addon:
@@ -56,10 +56,6 @@ jobs:
             MJ="$(find "$HOME/.gradle/caches" -type f -name 'meteor-client-*.jar' 2>/dev/null | grep -v -- '-sources' | grep -v -- '-javadoc' | head -n 1 || true)"
             if [ -n "$MJ" ]; then
               echo "RESOLVED_METEOR_JAR=$MJ"
-              case "$MJ" in
-                *-86.jar) echo "METEOR_BUILD_CHECK=OK (build 86, matches user's meteor-client-1.21.11-86.jar)" ;;
-                *) echo "METEOR_BUILD_CHECK=WARN (expected a *-86.jar)" ;;
-              esac
               echo "---- fabric.mod.json of resolved meteor-client"
               unzip -p "$MJ" fabric.mod.json || true
               echo
@@ -69,6 +65,58 @@ jobs:
               echo "RESOLVED_METEOR_JAR=NOT FOUND"
             fi
           } 2>&1 | tee .ci-logs/meteor-client-info.txt
+
+      - name: Compare compile dependency with official Meteor 1.21.11-86 download
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p .ci-logs meteor-ref
+          {
+            echo "---- official Metoer download: https://meteorclient.com/api/download?version=1.21.11"
+            echo "---- (same file name as the user's jar: meteor-client-1.21.11-86.jar)"
+            if curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0 (tpa-escape-ci)" -o meteor-ref/official.jar "https://meteorclient.com/api/download?version=1.21.11"; then
+              echo "DOWNLOAD=OK"
+              ls -l meteor-ref/official.jar
+              sha256sum meteor-ref/official.jar
+              echo "---- official jar: fabric.mod.json"
+              unzip -p meteor-ref/official.jar fabric.mod.json | head -c 5000 || true
+              echo
+              echo "---- official jar: build identity lines"
+              unzip -p meteor-ref/official.jar fabric.mod.json | grep -E 'build_number|"commit"|"version"' || true
+              echo "---- official jar: key Meteor class entries"
+              unzip -l meteor-ref/official.jar | grep -E 'MeteorAddon\.class|AddonManager\.class|systems/modules/(Modules|Category|Module)\.class' || true
+            else
+              echo "DOWNLOAD=FAILED (meteorclient.com was not reachable from CI)"
+            fi
+
+            MJ="$(find "$HOME/.gradle/caches" -type f -name 'meteor-client-*.jar' 2>/dev/null | grep -v -- '-sources' | grep -v -- '-javadoc' | head -n 1 || true)"
+            echo "---- gradle-resolved meteor jar: $MJ"
+            if [ -n "$MJ" ]; then sha256sum "$MJ" || true; fi
+
+            if [ -s meteor-ref/official.jar ] && [ -n "$MJ" ]; then
+              echo "---- entry names: official vs gradle-resolved"
+              if diff <(unzip -Z1 meteor-ref/official.jar | sort) <(unzip -Z1 "$MJ" | sort) > meteor-ref/names.diff; then
+                echo "ENTRY_NAMES_IDENTICAL"
+              else
+                echo "ENTRY_NAMES_DIFFER"; head -n 60 meteor-ref/names.diff || true
+              fi
+              echo "---- per-entry size + CRC32: official vs gradle-resolved"
+              unzip -v meteor-ref/official.jar | awk 'NF>=8 && $1 ~ /^[0-9]+$/ {print $8, $1, $7}' | sort > meteor-ref/official.crc
+              unzip -v "$MJ" | awk 'NF>=8 && $1 ~ /^[0-9]+$/ {print $8, $1, $7}' | sort > meteor-ref/gradle.crc
+              if diff meteor-ref/official.crc meteor-ref/gradle.crc > meteor-ref/crc.diff; then
+                echo "ENTRY_CRCS_IDENTICAL"
+              else
+                echo "ENTRY_CRCS_DIFFER"; head -n 60 meteor-ref/crc.diff || true
+              fi
+              echo "---- sha256 of key files inside both jars"
+              for c in fabric.mod.json meteordevelopment/meteorclient/addons/MeteorAddon.class meteordevelopment/meteorclient/addons/AddonManager.class meteordevelopment/meteorclient/systems/modules/Modules.class meteordevelopment/meteorclient/systems/modules/Category.class meteordevelopment/meteorclient/systems/modules/Module.class; do
+                a=$(unzip -p meteor-ref/official.jar "$c" 2>/dev/null | sha256sum | cut -d' ' -f1)
+                b=$(unzip -p "$MJ" "$c" 2>/dev/null | sha256sum | cut -d' ' -f1)
+                if [ "$a" = "$b" ]; then s=SAME; else s=DIFF; fi
+                echo "$s $c official=$a gradle=$b"
+              done
+            fi
+          } 2>&1 | tee .ci-logs/meteor-official-compare.txt
 
       - name: Upload addon jar artifact
         if: success()
@@ -119,10 +167,42 @@ jobs:
             echo "---- sanity checks on staged jar"
             unzip -l "dist/${ADDON_JAR_NAME}" | grep -q 'TpaEscapeAddon.class' && echo "OK: TpaEscapeAddon.class present" || { echo "ERROR: TpaEscapeAddon.class missing"; exit 1; }
             unzip -l "dist/${ADDON_JAR_NAME}" | grep -q 'TpaEscapeDiagnostics.class' && echo "OK: TpaEscapeDiagnostics.class present" || { echo "ERROR: TpaEscapeDiagnostics.class missing"; exit 1; }
+            unzip -l "dist/${ADDON_JAR_NAME}" | grep -q 'TpaEscapeFallback.class' && echo "OK: TpaEscapeFallback.class present" || { echo "ERROR: TpaEscapeFallback.class missing"; exit 1; }
+            unzip -l "dist/${ADDON_JAR_NAME}" | grep -q 'TpaEscapeModule.class' && echo "OK: TpaEscapeModule.class present" || { echo "ERROR: TpaEscapeModule.class missing"; exit 1; }
             unzip -p "dist/${ADDON_JAR_NAME}" fabric.mod.json | grep -q '"meteor"' && echo "OK: meteor entrypoint declared" || { echo "ERROR: meteor entrypoint missing"; exit 1; }
+            unzip -p "dist/${ADDON_JAR_NAME}" fabric.mod.json | grep -q 'TpaEscapeAddon' && echo "OK: entrypoint class name present" || { echo "ERROR: entrypoint class name missing"; exit 1; }
             unzip -t "dist/${ADDON_JAR_NAME}" | tail -n 2
             sha256sum "dist/${ADDON_JAR_NAME}"
           } 2>&1 | tee .ci-logs/addon-jar-info.txt
+
+      - name: Check addon bytecode only references classes present in Meteor 1.21.11-86
+        if: success()
+        run: |
+          set -uo pipefail
+          {
+            STAGED="dist/${ADDON_JAR_NAME}"
+            REFJAR="$HOME/.gradle/caches"
+            MREF="$(find "$HOME/.gradle/caches" -type f -name 'meteor-client-*.jar' 2>/dev/null | grep -v -- '-sources' | grep -v -- '-javadoc' | head -n 1 || true)"
+            if [ -s meteor-ref/official.jar ]; then MREF="meteor-ref/official.jar"; fi
+            echo "---- reference jar: $MREF"
+            missing=0
+            for f in $(unzip -Z1 "$STAGED" | grep '\.class$'); do
+              unzip -p "$STAGED" "$f"
+            done | strings -n 6 | grep -oE 'meteordevelopment/meteorclient/[A-Za-z0-9_/$]+' | sort -u > meteor-ref/addon-meteor-refs.txt || true
+            echo "---- Meteor classes referenced by addon bytecode"
+            cat meteor-ref/addon-meteor-refs.txt
+            echo "---- existence check inside reference jar"
+            while IFS= read -r ref; do
+              [ -z "$ref" ] && continue
+              if unzip -Z1 "$MREF" | grep -qx "${ref}.class"; then
+                echo "OK   ${ref}"
+              else
+                echo "MISS ${ref}"
+                missing=$((missing+1))
+              fi
+            done < meteor-ref/addon-meteor-refs.txt
+            echo "MISSING_METEOR_REFS=${missing}"
+          } 2>&1 | tee .ci-logs/addon-meteor-refs.txt
 
       - name: Persist wrapper, addon jar and logs
         if: always()
@@ -140,7 +220,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar .ci-logs/last-addon-build.log
-          for extra in .ci-logs/addon-jar-info.txt .ci-logs/meteor-client-info.txt; do
+          for extra in .ci-logs/addon-jar-info.txt .ci-logs/meteor-client-info.txt .ci-logs/meteor-official-compare.txt .ci-logs/addon-meteor-refs.txt; do
             if [ -f "$extra" ]; then git add -f "$extra"; fi
           done
           if [ -f "dist/${ADDON_JAR_NAME}" ]; then

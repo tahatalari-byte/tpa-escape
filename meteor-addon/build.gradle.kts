@@ -2,7 +2,7 @@ plugins {
     id("fabric-loom") version "1.14-SNAPSHOT"
 }
 
-version = "1.3.0"
+version = "1.4.0"
 group = "ir.taha.tpaescape"
 
 base {
@@ -31,10 +31,12 @@ dependencies {
     mappings("net.fabricmc:yarn:1.21.11+build.3:v2")
     modImplementation("net.fabricmc:fabric-loader:0.18.2")
 
-    // Fabric API (ClientSendMessageEvents) - matches the jar the user already has in mods/
+    // Fabric API (ClientSendMessageEvents, ClientLifecycleEvents) - matches the jar the user already has in mods/
     modImplementation("net.fabricmc.fabric-api:fabric-api:0.140.2+1.21.11")
 
-    // Meteor Client 1.21.11 build 86 (the only snapshot in maven-meteordev: 1.21.11-20260810.140237-86)
+    // Meteor Client 1.21.11 build 86 (the only snapshot in maven-meteordev: 1.21.11-20260810.140237-86).
+    // CI downloads the official meteor-client-1.21.11-86.jar from meteorclient.com and compares every entry (CRC/size)
+    // with this resolved jar -> .ci-logs/meteor-official-compare.txt
     modImplementation("meteordevelopment:meteor-client:1.21.11-SNAPSHOT")
 }
 
