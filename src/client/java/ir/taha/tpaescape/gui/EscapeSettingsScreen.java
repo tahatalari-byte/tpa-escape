@@ -209,12 +209,10 @@ public final class EscapeSettingsScreen extends Screen {
                 hintTicks > 0 ? 0xFF5555 : 0xE0E0E0);
     }
 
-    @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        boolean result = super.mouseReleased(mouseX, mouseY, button);
-        EscapeConfig.get().save();
-        return result;
-    }
+    // Note: 1.21.11 changed the mouse handlers to MouseButtonEvent objects, so the old
+    // mouseReleased(double, double, int) override is intentionally not present here.
+    // Slider values are written into EscapeConfig in applyValue() and persisted in
+    // onClose() / removed().
 
     @Override
     public void onClose() {
