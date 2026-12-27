@@ -3,8 +3,8 @@
 + rm -f dist/taha003-1.21.11.jar
 + ls -l build/libs
 total 48
--rw-r--r-- 1 runner runner 14838 Dec 27 13:25 taha003-1.21.11-1.1.1-sources.jar
--rw-r--r-- 1 runner runner 31030 Dec 27 13:25 taha003-1.21.11-1.1.1.jar
+-rw-r--r-- 1 runner runner 14838 Dec 27 13:54 taha003-1.21.11-1.1.1-sources.jar
+-rw-r--r-- 1 runner runner 31030 Dec 27 13:54 taha003-1.21.11-1.1.1.jar
 + for f in build/libs/*.jar
 + echo '---- build/libs/taha003-1.21.11-1.1.1-sources.jar'
 ---- build/libs/taha003-1.21.11-1.1.1-sources.jar
@@ -140,8 +140,8 @@ REMAPPED CANDIDATE: build/libs/taha003-1.21.11-1.1.1.jar
 + cp build/libs/taha003-1.21.11-1.1.1.jar dist/taha003-1.21.11.jar
 + ls -l dist
 total 64
--rw-r--r-- 1 runner runner 31030 Dec 27 13:26 taha003-1.21.11.jar
--rw-r--r-- 1 runner runner 30935 Dec 27 13:25 tpa-escape-1.21.11.jar
+-rw-r--r-- 1 runner runner 31030 Dec 27 13:54 taha003-1.21.11.jar
+-rw-r--r-- 1 runner runner 30935 Dec 27 13:53 tpa-escape-1.21.11.jar
 + unzip -t dist/taha003-1.21.11.jar
 + tail -n 2
     testing: ir/taha/tpaescape/gui/EscapeSettingsScreen.class   OK
