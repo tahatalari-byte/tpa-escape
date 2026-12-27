@@ -1,16 +1,16 @@
 + set -euo pipefail
 + mkdir -p dist .ci-logs
-+ rm -f dist/tpa-escape-1.21.11.jar
++ rm -f dist/taha003-1.21.11.jar
 + ls -l build/libs
 total 48
--rw-r--r-- 1 runner runner 14757 Dec 27 12:57 tpa-escape-1.21.11-1.0.0-sources.jar
--rw-r--r-- 1 runner runner 30935 Dec 27 12:57 tpa-escape-1.21.11-1.0.0.jar
+-rw-r--r-- 1 runner runner 14876 Dec 27 13:24 taha003-1.21.11-1.1.0-sources.jar
+-rw-r--r-- 1 runner runner 30985 Dec 27 13:24 taha003-1.21.11-1.1.0.jar
 + for f in build/libs/*.jar
-+ echo '---- build/libs/tpa-escape-1.21.11-1.0.0-sources.jar'
----- build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
++ echo '---- build/libs/taha003-1.21.11-1.1.0-sources.jar'
+---- build/libs/taha003-1.21.11-1.1.0-sources.jar
++ unzip -l build/libs/taha003-1.21.11-1.1.0-sources.jar
 + head -n 30
-+ unzip -l build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
-Archive:  build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
+Archive:  build/libs/taha003-1.21.11-1.1.0-sources.jar
   Length      Date    Time    Name
 ---------  ---------- -----   ----
       622  1980-01-01 00:00   META-INF/MANIFEST.MF
@@ -19,8 +19,8 @@ Archive:  build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
         0  1980-01-01 00:00   assets/tpaescape/
       299  1980-01-01 00:00   assets/tpaescape/icon.png
         0  1980-01-01 00:00   assets/tpaescape/lang/
-      168  1980-01-01 00:00   assets/tpaescape/lang/en_us.json
-      549  1980-01-01 00:00   fabric.mod.json
+      186  1980-01-01 00:00   assets/tpaescape/lang/en_us.json
+      566  1980-01-01 00:00   fabric.mod.json
         0  1980-01-01 00:00   ir/
         0  1980-01-01 00:00   ir/taha/
         0  1980-01-01 00:00   ir/taha/tpaescape/
@@ -29,18 +29,18 @@ Archive:  build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
         0  1980-01-01 00:00   ir/taha/tpaescape/config/
     10886  1980-01-01 00:00   ir/taha/tpaescape/config/EscapeConfig.java
         0  1980-01-01 00:00   ir/taha/tpaescape/gui/
-    10456  1980-01-01 00:00   ir/taha/tpaescape/gui/EscapeSettingsScreen.java
+    10645  1980-01-01 00:00   ir/taha/tpaescape/gui/EscapeSettingsScreen.java
 ---------                     -------
-    45621                     17 files
-+ echo '---- fabric.mod.json in build/libs/tpa-escape-1.21.11-1.0.0-sources.jar'
----- fabric.mod.json in build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
-+ unzip -p build/libs/tpa-escape-1.21.11-1.0.0-sources.jar fabric.mod.json
+    45845                     17 files
++ echo '---- fabric.mod.json in build/libs/taha003-1.21.11-1.1.0-sources.jar'
+---- fabric.mod.json in build/libs/taha003-1.21.11-1.1.0-sources.jar
++ unzip -p build/libs/taha003-1.21.11-1.1.0-sources.jar fabric.mod.json
 {
   "schemaVersion": 1,
   "id": "tpaescape",
   "version": "${version}",
-  "name": "TPA Escape",
-  "description": "Client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
+  "name": "طاها003",
+  "description": "طاها003 — client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
   "authors": [
     "Taha Talari"
   ],
@@ -62,21 +62,21 @@ Archive:  build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
 + echo
 
 + for f in build/libs/*.jar
-+ echo '---- build/libs/tpa-escape-1.21.11-1.0.0.jar'
----- build/libs/tpa-escape-1.21.11-1.0.0.jar
-+ unzip -l build/libs/tpa-escape-1.21.11-1.0.0.jar
++ echo '---- build/libs/taha003-1.21.11-1.1.0.jar'
+---- build/libs/taha003-1.21.11-1.1.0.jar
++ unzip -l build/libs/taha003-1.21.11-1.1.0.jar
 + head -n 30
-Archive:  build/libs/tpa-escape-1.21.11-1.0.0.jar
+Archive:  build/libs/taha003-1.21.11-1.1.0.jar
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-     1002  1980-01-01 00:00   META-INF/MANIFEST.MF
+      999  1980-01-01 00:00   META-INF/MANIFEST.MF
         0  1980-01-01 00:00   META-INF/
         0  1980-01-01 00:00   assets/
         0  1980-01-01 00:00   assets/tpaescape/
       299  1980-01-01 00:00   assets/tpaescape/icon.png
         0  1980-01-01 00:00   assets/tpaescape/lang/
-      168  1980-01-01 00:00   assets/tpaescape/lang/en_us.json
-      544  1980-01-01 00:00   fabric.mod.json
+      186  1980-01-01 00:00   assets/tpaescape/lang/en_us.json
+      561  1980-01-01 00:00   fabric.mod.json
         0  1980-01-01 00:00   ir/
         0  1980-01-01 00:00   ir/taha/
         0  1980-01-01 00:00   ir/taha/tpaescape/
@@ -90,18 +90,18 @@ Archive:  build/libs/tpa-escape-1.21.11-1.0.0.jar
         0  1980-01-01 00:00   ir/taha/tpaescape/gui/
      2749  1980-01-01 00:00   ir/taha/tpaescape/gui/EscapeSettingsScreen$EscapeSlider.class
      1491  1980-01-01 00:00   ir/taha/tpaescape/gui/EscapeSettingsScreen$SliderKind.class
-    10847  1980-01-01 00:00   ir/taha/tpaescape/gui/EscapeSettingsScreen.class
+    10848  1980-01-01 00:00   ir/taha/tpaescape/gui/EscapeSettingsScreen.class
 ---------                     -------
-    55743                     22 files
-+ echo '---- fabric.mod.json in build/libs/tpa-escape-1.21.11-1.0.0.jar'
----- fabric.mod.json in build/libs/tpa-escape-1.21.11-1.0.0.jar
-+ unzip -p build/libs/tpa-escape-1.21.11-1.0.0.jar fabric.mod.json
+    55776                     22 files
++ echo '---- fabric.mod.json in build/libs/taha003-1.21.11-1.1.0.jar'
+---- fabric.mod.json in build/libs/taha003-1.21.11-1.1.0.jar
++ unzip -p build/libs/taha003-1.21.11-1.1.0.jar fabric.mod.json
 {
   "schemaVersion": 1,
   "id": "tpaescape",
-  "version": "1.0.0",
-  "name": "TPA Escape",
-  "description": "Client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
+  "version": "1.1.0",
+  "name": "طاها003",
+  "description": "طاها003 — client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
   "authors": [
     "Taha Talari"
   ],
@@ -125,25 +125,26 @@ Archive:  build/libs/tpa-escape-1.21.11-1.0.0.jar
 + remapped=
 + for f in build/libs/*.jar
 + case "$(basename "$f")" in
-++ basename build/libs/tpa-escape-1.21.11-1.0.0-sources.jar
+++ basename build/libs/taha003-1.21.11-1.1.0-sources.jar
 + continue
 + for f in build/libs/*.jar
 + case "$(basename "$f")" in
-++ basename build/libs/tpa-escape-1.21.11-1.0.0.jar
-+ unzip -p build/libs/tpa-escape-1.21.11-1.0.0.jar '*.class'
+++ basename build/libs/taha003-1.21.11-1.1.0.jar
++ unzip -p build/libs/taha003-1.21.11-1.1.0.jar '*.class'
 + grep -aq net/minecraft/class_
-+ echo 'REMAPPED CANDIDATE: build/libs/tpa-escape-1.21.11-1.0.0.jar'
-REMAPPED CANDIDATE: build/libs/tpa-escape-1.21.11-1.0.0.jar
++ echo 'REMAPPED CANDIDATE: build/libs/taha003-1.21.11-1.1.0.jar'
+REMAPPED CANDIDATE: build/libs/taha003-1.21.11-1.1.0.jar
 + '[' -z '' ']'
-+ remapped=build/libs/tpa-escape-1.21.11-1.0.0.jar
-+ '[' -z build/libs/tpa-escape-1.21.11-1.0.0.jar ']'
-+ cp build/libs/tpa-escape-1.21.11-1.0.0.jar dist/tpa-escape-1.21.11.jar
++ remapped=build/libs/taha003-1.21.11-1.1.0.jar
++ '[' -z build/libs/taha003-1.21.11-1.1.0.jar ']'
++ cp build/libs/taha003-1.21.11-1.1.0.jar dist/taha003-1.21.11.jar
 + ls -l dist
-total 32
--rw-r--r-- 1 runner runner 30935 Dec 27 12:57 tpa-escape-1.21.11.jar
-+ unzip -t dist/tpa-escape-1.21.11.jar
+total 64
+-rw-r--r-- 1 runner runner 30985 Dec 27 13:24 taha003-1.21.11.jar
+-rw-r--r-- 1 runner runner 30935 Dec 27 13:23 tpa-escape-1.21.11.jar
++ unzip -t dist/taha003-1.21.11.jar
 + tail -n 2
     testing: ir/taha/tpaescape/gui/EscapeSettingsScreen.class   OK
-No errors detected in compressed data of dist/tpa-escape-1.21.11.jar.
-+ sha256sum dist/tpa-escape-1.21.11.jar
-b07794e61b733dc33662d37411f21258e9f390391a3492faab4ce47819f15361  dist/tpa-escape-1.21.11.jar
+No errors detected in compressed data of dist/taha003-1.21.11.jar.
++ sha256sum dist/taha003-1.21.11.jar
+14c39d96edda990ed845db6b86c68ea4b3d63a9bc922c355034e860fcacfc22b  dist/taha003-1.21.11.jar
