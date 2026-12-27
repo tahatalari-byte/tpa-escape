@@ -1,0 +1,82 @@
++ mkdir -p dist .ci-logs
++ ls -l meteor-addon/build/libs
+total 20
+-rw-r--r-- 1 runner runner 18518 Dec 27 14:06 tpa-escape-addon-1.2.0.jar
++ for f in meteor-addon/build/libs/*.jar
++ echo '---- meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar'
+---- meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar
++ head -n 40
++ unzip -l meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar
+Archive:  meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      417  1980-01-01 00:00   META-INF/MANIFEST.MF
+        0  1980-01-01 00:00   META-INF/
+      740  1980-01-01 00:00   fabric.mod.json
+        0  1980-01-01 00:00   ir/
+        0  1980-01-01 00:00   ir/taha/
+        0  1980-01-01 00:00   ir/taha/tpaescape/
+        0  1980-01-01 00:00   ir/taha/tpaescape/addon/
+     3226  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeAddon.class
+     1691  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeModule$EscapeMode.class
+     1357  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeModule$State.class
+    28551  1980-01-01 00:00   ir/taha/tpaescape/addon/TpaEscapeModule.class
+---------                     -------
+    35982                     11 files
++ jar=
++ for f in meteor-addon/build/libs/*.jar
++ case "$(basename "$f")" in
+++ basename meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar
++ unzip -p meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar '*.class'
++ grep -aq net/minecraft/class_
++ echo 'REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar'
+REMAPPED CANDIDATE: meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar
++ '[' -z '' ']'
++ jar=meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar
++ '[' -z meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar ']'
++ cp meteor-addon/build/libs/tpa-escape-addon-1.2.0.jar dist/tpa-escape-addon-1.21.11.jar
++ echo '---- fabric.mod.json in dist jar'
+---- fabric.mod.json in dist jar
++ unzip -p dist/tpa-escape-addon-1.21.11.jar fabric.mod.json
+{
+  "schemaVersion": 1,
+  "id": "tpaescape-addon",
+  "version": "1.2.0",
+  "name": "003tAhA003",
+  "description": "Meteor Client addon: auto-escapes when a TPA is accepted or another player comes within range.",
+  "authors": [
+    "Taha Talari"
+  ],
+  "contact": {
+    "sources": "https://github.com/tahatalari-byte/tpa-escape"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "ir.taha.tpaescape.addon.TpaEscapeAddon"
+    ]
+  },
+  "custom": {
+    "meteor-client:color": "0,200,255",
+    "modmenu": {
+      "parent": {
+        "id": "meteor-client"
+      }
+    }
+  },
+  "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.2",
+    "fabric-api": "*",
+    "meteor-client": "*"
+  }
+}
++ echo
+
++ unzip -t dist/tpa-escape-addon-1.21.11.jar
++ tail -n 2
+    testing: ir/taha/tpaescape/addon/TpaEscapeModule.class   OK
+No errors detected in compressed data of dist/tpa-escape-addon-1.21.11.jar.
++ sha256sum dist/tpa-escape-addon-1.21.11.jar
+2a4e692f206dc480f222dff500beb64c6a656f11b09fc81a5583c35f300fe350  dist/tpa-escape-addon-1.21.11.jar
