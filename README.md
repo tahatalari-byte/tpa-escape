@@ -8,7 +8,7 @@
 
 - **jar آماده مود:** [`dist/tpa-escape-1.21.11.jar`](https://github.com/tahatalari-byte/tpa-escape/raw/main/dist/tpa-escape-1.21.11.jar) — همین یک فایل را در پوشه `mods` کلاینت بگذارید (Fabric API هم لازم است).
 - **سورس کامل:** دکمه `Code → Download ZIP` در همین مخزن یا `git clone https://github.com/tahatalari-byte/tpa-escape.git`.
-- **آخرین بیلد موفق:** تب Actions → workflow «Build» → بخش Artifacts → `tpa-escape-jar`.
+- **آخرین بیلد موفق:** تب Actions → workflow «Build» → بخش Artifacts → `tpa-escape-jar` (شامل خود jar و sources).
 
 ## نسخه‌ها (تأییدشده)
 
@@ -54,7 +54,10 @@
 ```bash
 # با JDK 25 به‌عنوان JVM گریدل
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
-# خروجی قابل نصب: فایل remapشده در build/libs/ (فایل‌های -dev.jar و -sources.jar را در mods نگذارید)
+# خروجی قابل نصب (remapشده و امضاشده با نسخه): build/libs/tpa-escape-1.21.11-1.0.0.jar
+# همان فایل در بیلد گیت‌هاب به dist/tpa-escape-1.21.11.jar کپی می‌شود
+# فایل build/libs/tpa-escape-1.21.11-1.0.0-sources.jar فقط سورس است و در mods گذاشته نمی‌شود
+# (خروجی dev برای اجرای محیط توسعه در build/devlibs/ ساخته می‌شود و برای بازی معمولی لازم نیست)
 ```
 
 پلاگین ضمیمه سرور (اختیاری، با JDK 21 کافی است):
@@ -70,7 +73,7 @@ JAVA_HOME=/path/to/jdk-25 ./gradlew build
 
 1. Fabric Loader نسخه ۰.۲۰.۱ و Java 21 را روی کلاینت نصب کنید.
 2. فایل `tpa-escape-1.21.11.jar` و `fabric-api-0.141.7+1.21.11.jar` را در پوشه `mods` کلاینت بگذارید.
-3. بازی را اجرا کنید؛ با کلید **K** تنظیمات را باز و با **G** فرار دستی را تست کنید.
+3. بازی را اجرای کنید؛ با کلید **K** تنظیمات را باز و با **G** فرار دستی را تست کنید.
 
 ## راه‌حل تضمینی سمت سرور
 
