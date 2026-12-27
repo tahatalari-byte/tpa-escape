@@ -98,13 +98,13 @@ jobs:
       - name: Persist wrapper, addon jar and logs
         if: always()
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p .ci-logs
           if [ -s addon-build-log.txt ]; then
-            head -n 160 addon-build-log.txt > .ci-logs/last-addon-build.log || true
+            head -n 250 addon-build-log.txt > .ci-logs/last-addon-build.log || true
             echo "" >> .ci-logs/last-addon-build.log
             echo "... (truncated) ..." >> .ci-logs/last-addon-build.log
-            tail -n 160 addon-build-log.txt >> .ci-logs/last-addon-build.log || true
+            tail -n 250 addon-build-log.txt >> .ci-logs/last-addon-build.log || true
           else
             echo "no addon build log produced" > .ci-logs/last-addon-build.log
           fi
@@ -117,7 +117,21 @@ jobs:
           if [ -f "dist/${ADDON_JAR_NAME}" ]; then
             git add -f "dist/${ADDON_JAR_NAME}"
           fi
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: addon ci snapshot (jar, build log) [skip ci]"
-            git push
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
           fi
+          git commit -m "chore: addon ci snapshot (jar, build log) [skip ci]"
+          for i in 1 2 3 4 5 6; do
+            if git push origin HEAD:main; then
+              echo "snapshot pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i rejected; rebasing on origin/main"
+            git fetch origin main || true
+            git rebase --abort 2>/dev/null || true
+            git rebase --autostash origin/main || git rebase --abort 2>/dev/null || true
+            sleep 6
+          done
+          echo "ERROR: could not push addon snapshot" >&2
+          exit 1
