@@ -87,22 +87,38 @@ jobs:
           path: build-log.txt
           if-no-files-found: ignore
 
-      # Even if the build fails, keep the restored wrapper/icon files and the tail of the
-      # build log in the repository so the error can be inspected without downloading artifacts.
-      - name: Persist wrapper, icon and last build log
+      # Keep the freshly built jar inside the repository so it can be downloaded
+      # directly (raw.githubusercontent.com) without signing in to GitHub.
+      - name: Stage built jar in dist/
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp build/libs/tpa-escape-${MINECRAFT_VERSION}.jar dist/tpa-escape-${MINECRAFT_VERSION}.jar
+          ls -l dist
+
+      - name: Persist wrapper, icon, jar and last build log
         if: always()
         run: |
           set -euo pipefail
           mkdir -p .ci-logs
           if [ -s build-log.txt ]; then
-            tail -n 500 build-log.txt > .ci-logs/last-build.log || true
+            head -n 200 build-log.txt > .ci-logs/last-build.log || true
+            echo "" >> .ci-logs/last-build.log
+            echo "... (truncated) ..." >> .ci-logs/last-build.log
+            tail -n 120 build-log.txt >> .ci-logs/last-build.log || true
           else
             echo "no build log produced" > .ci-logs/last-build.log
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar src/main/resources/assets/tpaescape/icon.png .ci-logs/last-build.log
+          if [ -f dist/tpa-escape-${MINECRAFT_VERSION}.jar ]; then
+            git add -f dist/tpa-escape-${MINECRAFT_VERSION}.jar
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "chore: ci snapshot (wrapper files, icon, build log) [skip ci]"
+            git commit -m "chore: ci snapshot (wrapper files, icon, dist jar, build log) [skip ci]"
             git push
           fi
+        env:
+          MINECRAFT_VERSION: '1.21.11'
