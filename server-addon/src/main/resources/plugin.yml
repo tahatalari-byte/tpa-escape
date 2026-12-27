@@ -1,0 +1,15 @@
+name: TpaEscapeAddon
+version: 1.0.0
+main: ir.taha.tpaescape.addon.TpaEscapeAddon
+api-version: '1.21'
+author: Taha
+description: Server-side /escapewarp helper for the TPA Escape client mod.
+commands:
+  escapewarp:
+    description: Server-authoritative teleport used by the TPA Escape mod
+    usage: /escapewarp <x> <y> <z>
+    permission: tpaescape.escape
+permissions:
+  tpaescape.escape:
+    description: Allows using /escapewarp
+    default: op

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "tpaescape",
+  "version": "${version}",
+  "name": "TPA Escape",
+  "description": "Client-side auto-escape on accepted TPA or nearby enemies, with directional controls and noclip.",
+  "authors": [
+    "Taha Talari"
+  ],
+  "license": "MIT",
+  "icon": "assets/tpaescape/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ir.taha.tpaescape.TpaEscapeClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
