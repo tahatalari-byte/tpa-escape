@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  ADDON_JAR_NAME: 'tpa-escape-addon-1.21.11.jar'
+  ADDON_JAR_NAME: 'tpa-escape-addon-1.3.0-1.21.11.jar'
 
 jobs:
   build-addon:
@@ -44,6 +44,31 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew -p meteor-addon build --no-daemon --stacktrace --console=plain 2>&1 | tee addon-build-log.txt
+
+      - name: Inspect resolved Meteor client jar
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p .ci-logs
+          {
+            echo "---- meteor-client jars in Gradle cache"
+            find "$HOME/.gradle/caches" -type f -name 'meteor-client-*.jar' 2>/dev/null | sort || true
+            MJ="$(find "$HOME/.gradle/caches" -type f -name 'meteor-client-*.jar' 2>/dev/null | grep -v -- '-sources' | grep -v -- '-javadoc' | head -n 1 || true)"
+            if [ -n "$MJ" ]; then
+              echo "RESOLVED_METEOR_JAR=$MJ"
+              case "$MJ" in
+                *-86.jar) echo "METEOR_BUILD_CHECK=OK (build 86, matches user's meteor-client-1.21.11-86.jar)" ;;
+                *) echo "METEOR_BUILD_CHECK=WARN (expected a *-86.jar)" ;;
+              esac
+              echo "---- fabric.mod.json of resolved meteor-client"
+              unzip -p "$MJ" fabric.mod.json || true
+              echo
+              echo "---- key Meteor classes present"
+              unzip -l "$MJ" | grep -E 'MeteorAddon\.class|systems/modules/Modules\.class|systems/modules/Category\.class' || true
+            else
+              echo "RESOLVED_METEOR_JAR=NOT FOUND"
+            fi
+          } 2>&1 | tee .ci-logs/meteor-client-info.txt
 
       - name: Upload addon jar artifact
         if: success()
@@ -91,6 +116,10 @@ jobs:
             echo "---- fabric.mod.json in dist jar"
             unzip -p "dist/${ADDON_JAR_NAME}" fabric.mod.json
             echo
+            echo "---- sanity checks on staged jar"
+            unzip -l "dist/${ADDON_JAR_NAME}" | grep -q 'TpaEscapeAddon.class' && echo "OK: TpaEscapeAddon.class present" || { echo "ERROR: TpaEscapeAddon.class missing"; exit 1; }
+            unzip -l "dist/${ADDON_JAR_NAME}" | grep -q 'TpaEscapeDiagnostics.class' && echo "OK: TpaEscapeDiagnostics.class present" || { echo "ERROR: TpaEscapeDiagnostics.class missing"; exit 1; }
+            unzip -p "dist/${ADDON_JAR_NAME}" fabric.mod.json | grep -q '"meteor"' && echo "OK: meteor entrypoint declared" || { echo "ERROR: meteor entrypoint missing"; exit 1; }
             unzip -t "dist/${ADDON_JAR_NAME}" | tail -n 2
             sha256sum "dist/${ADDON_JAR_NAME}"
           } 2>&1 | tee .ci-logs/addon-jar-info.txt
@@ -111,9 +140,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar .ci-logs/last-addon-build.log
-          if [ -f .ci-logs/addon-jar-info.txt ]; then
-            git add -f .ci-logs/addon-jar-info.txt
-          fi
+          for extra in .ci-logs/addon-jar-info.txt .ci-logs/meteor-client-info.txt; do
+            if [ -f "$extra" ]; then git add -f "$extra"; fi
+          done
           if [ -f "dist/${ADDON_JAR_NAME}" ]; then
             git add -f "dist/${ADDON_JAR_NAME}"
           fi

@@ -14,6 +14,9 @@
   "entrypoints": {
     "meteor": [
       "ir.taha.tpaescape.addon.TpaEscapeAddon"
+    ],
+    "client": [
+      "ir.taha.tpaescape.addon.TpaEscapeDiagnostics"
     ]
   },
   "custom": {
@@ -27,7 +30,7 @@
   "depends": {
     "java": ">=21",
     "minecraft": "${mc_version}",
-    "fabricloader": ">=0.18.2",
+    "fabricloader": ">=0.15.0",
     "fabric-api": "*",
     "meteor-client": "*"
   }

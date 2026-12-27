@@ -24,20 +24,31 @@ public class TpaEscapeAddon extends MeteorAddon {
 
     @Override
     public void onInitialize() {
-        LOG.info("Initializing {} (Meteor Client addon)", DISPLAY_NAME);
+        LOG.info("[003tAhA003] Meteor addon entrypoint reached (TpaEscapeAddon.onInitialize)");
 
-        module = new TpaEscapeModule();
-        Modules.get().add(module);
+        try {
+            module = new TpaEscapeModule();
+            Modules.get().add(module);
+            LOG.info("[003tAhA003] Tpa Escape module registered in category {}", DISPLAY_NAME);
+        } catch (RuntimeException | Error e) {
+            LOG.error("[003tAhA003] Failed to register the Tpa Escape module", e);
+            throw e;
+        }
 
         // Fires for commands the client sends (including sendChatCommand from auto-accept).
-        ClientSendMessageEvents.COMMAND.register(command -> {
-            TpaEscapeModule m = module;
-            if (m != null && m.isActive()) m.onCommandSent(command);
-        });
+        try {
+            ClientSendMessageEvents.COMMAND.register(command -> {
+                TpaEscapeModule m = module;
+                if (m != null && m.isActive()) m.onCommandSent(command);
+            });
+        } catch (RuntimeException | Error e) {
+            LOG.error("[003tAhA003] Command listener registration failed", e);
+        }
     }
 
     @Override
     public void onRegisterCategories() {
+        LOG.info("[003tAhA003] Registering Meteor category {}", DISPLAY_NAME);
         Modules.registerCategory(CATEGORY);
     }
 

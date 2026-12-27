@@ -2,7 +2,7 @@ plugins {
     id("fabric-loom") version "1.14-SNAPSHOT"
 }
 
-version = "1.2.0"
+version = "1.3.0"
 group = "ir.taha.tpaescape"
 
 base {
@@ -34,7 +34,7 @@ dependencies {
     // Fabric API (ClientSendMessageEvents) - matches the jar the user already has in mods/
     modImplementation("net.fabricmc.fabric-api:fabric-api:0.140.2+1.21.11")
 
-    // Meteor Client 1.21.11 (build 86) from the official Meteor maven
+    // Meteor Client 1.21.11 build 86 (the only snapshot in maven-meteordev: 1.21.11-20260810.140237-86)
     modImplementation("meteordevelopment:meteor-client:1.21.11-SNAPSHOT")
 }
 
