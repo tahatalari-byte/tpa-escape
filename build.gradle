@@ -51,14 +51,20 @@ java {
     withSourcesJar()
 }
 
+// Development (unremapped) jar: NOT for the mods folder.
 tasks.named('jar', Jar).configure {
-    archiveFileName = "tpa-escape-${project.minecraft_version}.jar"
+    archiveFileName = "tpa-escape-${project.minecraft_version}-dev.jar"
     manifest {
         attributes(
             'Implementation-Title': 'TPA Escape',
             'Implementation-Version': project.version
         )
     }
+}
+
+// The playable, remapped jar that goes into the mods folder and into dist/.
+tasks.named('remapJar', Jar).configure {
+    archiveFileName = "tpa-escape-${project.minecraft_version}.jar"
 }
 
 tasks.named('sourcesJar', Jar).configure {

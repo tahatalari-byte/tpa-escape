@@ -4,6 +4,12 @@
 
 > ⚠️ **مهم — سرور مرجع است:** کلاینت به‌تنهایی نمی‌تواند جای سرور تصمیم بگیرد. روی سرورهای Paper/Spigot/Vanilla با اعتبارسنجی حرکت، پکت‌های جابه‌جایی بزرگ رد می‌شوند و بازیکن به جای قبلی برمی‌گردد (rubber-band). برای تضمین کار، از حالت `COMMAND_TP` با اکانت OP یا از پلاگین ضمیمه سروری (`server-addon/`) استفاده کنید.
 
+## دریافت فایل ساخته‌شده (بدون نیاز به بیلد)
+
+- **jar آماده مود:** [`dist/tpa-escape-1.21.11.jar`](https://github.com/tahatalari-byte/tpa-escape/raw/main/dist/tpa-escape-1.21.11.jar) — همین یک فایل را در پوشه `mods` کلاینت بگذارید (Fabric API هم لازم است).
+- **سورس کامل:** دکمه `Code → Download ZIP` در همین مخزن یا `git clone https://github.com/tahatalari-byte/tpa-escape.git`.
+- **آخرین بیلد موفق:** تب Actions → workflow «Build» → بخش Artifacts → `tpa-escape-jar`.
+
 ## نسخه‌ها (تأییدشده)
 
 | مورد | نسخه |
@@ -48,7 +54,8 @@
 ```bash
 # با JDK 25 به‌عنوان JVM گریدل
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
-# خروجی: build/libs/tpa-escape-1.21.11.jar
+# خروجی قابل نصب: build/libs/tpa-escape-1.21.11.jar
+# (فایل‌های -dev.jar و -sources.jar فقط برای توسعه/مطالعه‌اند و در mods قرار نگیرند)
 ```
 
 پلاگین ضمیمه سرور (اختیاری، با JDK 21 کافی است):
@@ -58,7 +65,7 @@ JAVA_HOME=/path/to/jdk-25 ./gradlew build
 # خروجی: server-addon/build/libs/tpa-escape-addon-1.0.0.jar  -> پوشه plugins سرور Paper
 ```
 
-بیلد خودکار روی GitHub Actions با فایل `.github/workflows/build.yml` (JDK 25 + Gradle wrapper) تنظیم شده است و خروجی jar در بخش Artifacts با نام `tpa-escape-jar` قرار می‌گیرد.
+بیلد خودکار روی GitHub Actions با فایل `.github/workflows/build.yml` (JDK 25 + Gradle wrapper) تنظیم شده است؛ خروجی jar در بخش Artifacts با نام `tpa-escape-jar` قرار می‌گیرد و نسخه remap‌شده‌ی قابل نصب به‌صورت خودکار در `dist/tpa-escape-1.21.11.jar` هم ذخیره می‌شود.
 
 ## نصب
 
